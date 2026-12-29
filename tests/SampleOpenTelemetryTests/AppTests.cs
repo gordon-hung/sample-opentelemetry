@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.Net.Http.Headers;
 using OpenTelemetry.Instrumentation.AspNetCore;
 
-namespace GHLearning.OpenTelemetrySampleTests;
+namespace SampleOpenTelemetryTests;
 
 public sealed class AppTests
 {
@@ -17,7 +17,7 @@ public sealed class AppTests
 		using var factory = new IsolatedAppFactory();
 		using var client = factory.CreateClient();
 
-		var forecasts = await client.GetFromJsonAsync<OpenTelemetrySample.WeatherForecast[]>("/api/weatherforecast");
+		var forecasts = await client.GetFromJsonAsync<SampleOpenTelemetry.WeatherForecast[]>("/api/weatherforecast");
 
 		Assert.Equal(5, forecasts!.Length);
 		Assert.All(forecasts, x =>

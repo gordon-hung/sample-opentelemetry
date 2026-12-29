@@ -1,8 +1,8 @@
-using GHLearning.OpenTelemetrySample.Controllers;
+using SampleOpenTelemetry.Controllers;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 
-namespace GHLearning.OpenTelemetrySampleTests;
+namespace SampleOpenTelemetryTests;
 
 /// <summary>
 /// Hosts the real startup pipeline in memory with the OpenTelemetry SDK turned off, so nothing is exported.

@@ -1,6 +1,0 @@
-@GHLearning.OpenTelemetrySample_HostAddress = http://localhost:5028
-
-GET {{GHLearning.OpenTelemetrySample_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

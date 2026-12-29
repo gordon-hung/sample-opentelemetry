@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-opentelemetry-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-opentelemetry**.
 
 ## Read the README first
 
@@ -15,13 +15,13 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-opentelemetry-sample`
-- Solution: `GHLearning.OpenTelemetrySample.sln`
+- GitHub: `gordon-hung/sample-opentelemetry`
+- Solution: `SampleOpenTelemetry.sln`
 - Target framework: .NET 11 (`net11.0`), defined in the project file.
-- Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
+- Root namespace: `SampleOpenTelemetry.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.OpenTelemetrySample/GHLearning.OpenTelemetrySample.csproj` (web)
-  - `tests/GHLearning.OpenTelemetrySampleTests/GHLearning.OpenTelemetrySampleTests.csproj` (tests)
+  - `src/SampleOpenTelemetry/SampleOpenTelemetry.csproj` (web)
+  - `tests/SampleOpenTelemetryTests/SampleOpenTelemetryTests.csproj` (tests)
 
 ## Build and test
 

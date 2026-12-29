@@ -1,0 +1,6 @@
+@SampleOpenTelemetry_HostAddress = http://localhost:5028
+
+GET {{SampleOpenTelemetry_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

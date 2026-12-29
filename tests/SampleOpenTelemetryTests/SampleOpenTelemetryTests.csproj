@@ -28,7 +28,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\src\GHLearning.OpenTelemetrySample\GHLearning.OpenTelemetrySample.csproj" />
+		<ProjectReference Include="..\..\src\SampleOpenTelemetry\SampleOpenTelemetry.csproj" />
 	</ItemGroup>
 
 </Project>

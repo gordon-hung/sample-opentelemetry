@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics;
 using Microsoft.Net.Http.Headers;
 
-namespace GHLearning.OpenTelemetrySample.Middlewares;
+namespace SampleOpenTelemetry.Middlewares;
 
 public class TraceMiddleware(RequestDelegate next)
 {

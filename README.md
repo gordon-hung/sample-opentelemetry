@@ -1,12 +1,12 @@
-# ghlearning-opentelemetry-sample
+# sample-opentelemetry
 
-[![.NET](https://github.com/gordon-hung/ghlearning-opentelemetry-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-opentelemetry-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-opentelemetry-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-opentelemetry-sample)
+[![.NET](https://github.com/gordon-hung/sample-opentelemetry/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-opentelemetry/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-opentelemetry/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-opentelemetry)
 
 **English** | [繁體中文](README.zh-TW.md)
 
 OpenTelemetry is a collection of APIs, SDKs and tools. Use it to instrument, generate, collect and export telemetry data (metrics, logs and traces) to help you analyse your software's performance and behaviour.
 
-This repository contains an ASP.NET Core sample app (`GHLearning.OpenTelemetrySample`) and a Docker Compose stack that receives its telemetry through an **OpenTelemetry Collector** and fans it out to several back ends.
+This repository contains an ASP.NET Core sample app (`SampleOpenTelemetry`) and a Docker Compose stack that receives its telemetry through an **OpenTelemetry Collector** and fans it out to several back ends.
 
 ## Architecture
 
@@ -77,7 +77,7 @@ Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download). Set `OtelExp
 
 ```bash
 dotnet test
-dotnet run --project src/GHLearning.OpenTelemetrySample
+dotnet run --project src/SampleOpenTelemetry
 ```
 
 No collector is needed for the tests: the app runs in memory with the OpenTelemetry exporters turned off.

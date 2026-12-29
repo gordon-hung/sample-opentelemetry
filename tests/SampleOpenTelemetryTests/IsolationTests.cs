@@ -4,7 +4,7 @@ using OpenTelemetry.Logs;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;
 
-namespace GHLearning.OpenTelemetrySampleTests;
+namespace SampleOpenTelemetryTests;
 
 public sealed class IsolationTests
 {

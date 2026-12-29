@@ -2,7 +2,7 @@
 using CorrelationId;
 using CorrelationId.Abstractions;
 
-namespace GHLearning.OpenTelemetrySample.Middlewares;
+namespace SampleOpenTelemetry.Middlewares;
 
 
 public class CorrelationMiddleware(ICorrelationIdProvider correlationIdProvider, RequestDelegate next)

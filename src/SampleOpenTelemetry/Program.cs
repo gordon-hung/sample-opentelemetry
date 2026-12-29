@@ -2,9 +2,9 @@
 using System.Text.Json.Serialization;
 using CorrelationId;
 using CorrelationId.DependencyInjection;
-using GHLearning.OpenTelemetrySample.Correlations;
-using GHLearning.OpenTelemetrySample.Extensions;
-using GHLearning.OpenTelemetrySample.Middlewares;
+using SampleOpenTelemetry.Correlations;
+using SampleOpenTelemetry.Extensions;
+using SampleOpenTelemetry.Middlewares;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
@@ -61,7 +61,7 @@ builder.Services.AddOpenTelemetry()
 		serviceVersion: typeof(Program).Assembly.GetName().Version?.ToString() ?? "unknown"))
 	.UseOtlpExporter(OtlpExportProtocol.Grpc, new Uri(builder.Configuration["OtelExporterOtlpEndpoint"]!))
 	.WithMetrics(metrics => metrics
-		.AddMeter("GHLearning.")
+		.AddMeter("SampleOpenTelemetry.")
 		.AddAspNetCoreInstrumentation()
 		.AddRuntimeInstrumentation()
 		.AddProcessInstrumentation()

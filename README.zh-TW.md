@@ -1,12 +1,12 @@
-# ghlearning-opentelemetry-sample
+# sample-opentelemetry
 
-[![.NET](https://github.com/gordon-hung/ghlearning-opentelemetry-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-opentelemetry-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-opentelemetry-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-opentelemetry-sample)
+[![.NET](https://github.com/gordon-hung/sample-opentelemetry/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-opentelemetry/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-opentelemetry/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-opentelemetry)
 
 [English](README.md) | **繁體中文**
 
 OpenTelemetry 是一組 API、SDK 與工具，用來檢測、產生、收集並匯出遙測資料（指標、記錄與追蹤），協助分析軟體的效能與行為。
 
-本儲存庫包含一個 ASP.NET Core 範例應用程式（`GHLearning.OpenTelemetrySample`），以及一套 Docker Compose 環境：透過 **OpenTelemetry Collector** 接收遙測資料，再分送到多個後端。
+本儲存庫包含一個 ASP.NET Core 範例應用程式（`SampleOpenTelemetry`），以及一套 Docker Compose 環境：透過 **OpenTelemetry Collector** 接收遙測資料，再分送到多個後端。
 
 ## 架構
 
@@ -77,7 +77,7 @@ Jaeger 使用 v2 單一映像（`jaegertracing/jaeger`），設定檔為 `jaeger
 
 ```bash
 dotnet test
-dotnet run --project src/GHLearning.OpenTelemetrySample
+dotnet run --project src/SampleOpenTelemetry
 ```
 
 執行測試不需要 collector：應用程式在記憶體內執行，並關閉 OpenTelemetry 匯出。

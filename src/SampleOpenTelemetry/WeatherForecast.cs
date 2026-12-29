@@ -1,4 +1,4 @@
-﻿namespace GHLearning.OpenTelemetrySample;
+﻿namespace SampleOpenTelemetry;
 
 public class WeatherForecast
 {

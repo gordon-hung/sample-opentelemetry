@@ -2,7 +2,7 @@
 
 using CorrelationId.Abstractions;
 
-namespace GHLearning.OpenTelemetrySample.Correlations;
+namespace SampleOpenTelemetry.Correlations;
 
 internal sealed class CustomCorrelationIdProvider() : ICorrelationIdProvider
 {

@@ -3,7 +3,7 @@ using System.Net.Sockets;
 using System.Reflection;
 using Microsoft.AspNetCore.Mvc;
 
-namespace GHLearning.OpenTelemetrySample.Controllers;
+namespace SampleOpenTelemetry.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

@@ -1,4 +1,4 @@
-﻿namespace GHLearning.OpenTelemetrySample.Extensions;
+﻿namespace SampleOpenTelemetry.Extensions;
 
 public static class HostEnvironmentEnvExtensions
 {
