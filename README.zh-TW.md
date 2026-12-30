@@ -1,6 +1,6 @@
 # sample-opentelemetry
 
-[![.NET](https://github.com/gordon-hung/sample-opentelemetry/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-opentelemetry/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/sample-opentelemetry/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-opentelemetry)
+[![.NET](https://github.com/gordon-hung/sample-opentelemetry/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-opentelemetry/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-opentelemetry) [![codecov](https://codecov.io/github/gordon-hung/sample-opentelemetry/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-opentelemetry)
 
 [English](README.md) | **繁體中文**
 
