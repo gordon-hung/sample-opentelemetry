@@ -69,7 +69,7 @@ export default {
   methods: {   
     // 呼叫 API 的方法
     async fetchData() {
-      this.loading=false;
+      this.loading=true;
       this.error=null;
       this.requestHeaders=null;
       this.responseHeaders=null;

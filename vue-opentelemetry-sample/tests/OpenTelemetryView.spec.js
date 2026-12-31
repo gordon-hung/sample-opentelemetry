@@ -73,6 +73,18 @@ describe('OpenTelemetryView', () => {
     expect(span.end).toHaveBeenCalledOnce()
   })
 
+  it('shows the loading message only while the request is running', async () => {
+    let respond
+    axios.get.mockReturnValue(new Promise(resolve => { respond = resolve }))
+
+    const wrapper = await mountView()
+    expect(wrapper.text()).toContain('正在加載...')
+
+    respond({ data: [forecast], headers: {} })
+    await flushPromises()
+    expect(wrapper.text()).not.toContain('正在加載...')
+  })
+
   it('clears the error and loads again when the button is clicked', async () => {
     axios.get.mockRejectedValueOnce(new Error('Network Error'))
     axios.get.mockResolvedValueOnce({ data: [forecast], headers: {} })
