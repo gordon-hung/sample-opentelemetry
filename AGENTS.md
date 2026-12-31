@@ -40,7 +40,7 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 - Pin every image in `docker-compose.yml` to a specific version; do not use `latest`. After changing a version, start the stack and check that data reaches each back end: a config that validates can still fail at run time.
 - Dashboards in `grafana/dashboards/` are provisioned from files, so `${DS_*}` placeholders are not replaced. Refer to the data source by name (`prometheus`, `loki`, `tempo`).
 - Keep Elasticsearch and Kibana on the same version.
-- `vue-opentelemetry-sample` uses Vue CLI 5, which limits `eslint` to 8.x, `eslint-plugin-vue` to 9.x and `@babel/*` to 7.x. Check changes with `npm run lint -- --no-fix`, `npm test` and `npm run build`.
+- `vue-opentelemetry-sample` uses Vite; `vite.config.js` also holds the Vitest settings. Keep port 8082, the only origin the collector accepts, and keep `build.target` below ES2017 so that `ZoneContextManager` can follow async code. Check changes with `npm run lint`, `npm test` and `npm run build`.
 - Front end tests are in `vue-opentelemetry-sample/tests` and use Vitest, Vue Test Utils and jsdom. Mock `axios` and the OTLP exporter; `tests/setup.js` blocks every other request. `npm run test:coverage` writes `coverage/lcov.info`, which the Sonar and Codecov workflows read.
 
 ## Conventions

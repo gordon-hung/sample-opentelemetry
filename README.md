@@ -84,13 +84,13 @@ No collector is needed for the tests: the app runs in memory with the OpenTeleme
 
 ### Vue front end
 
-`vue-opentelemetry-sample` is a Vue 3 app that sends browser traces to the collector at `http://localhost:4318`. The collector only accepts browser requests from `http://localhost:8082`, and the page calls the API at `https://localhost:7266`.
+`vue-opentelemetry-sample` is a Vue 3 app built with Vite that sends browser traces to the collector at `http://localhost:4318`. The collector only accepts browser requests from `http://localhost:8082`, so the development server always uses that port, and the page calls the API at `https://localhost:7266`.
 
 ```bash
 cd vue-opentelemetry-sample
 npm install
 npm test
-npm run serve -- --port 8082
+npm run dev
 ```
 
 The front end tests use Vitest and replace the API and the trace exporter, so they need no other service. `npm run test:coverage` also reports the coverage.

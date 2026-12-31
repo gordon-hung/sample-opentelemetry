@@ -84,13 +84,13 @@ dotnet run --project src/SampleOpenTelemetry
 
 ### Vue 前端
 
-`vue-opentelemetry-sample` 是 Vue 3 應用程式，會把瀏覽器的追蹤送到 `http://localhost:4318` 的 collector。Collector 只接受來自 `http://localhost:8082` 的瀏覽器請求，頁面則呼叫 `https://localhost:7266` 的 API。
+`vue-opentelemetry-sample` 是以 Vite 建置的 Vue 3 應用程式，會把瀏覽器的追蹤送到 `http://localhost:4318` 的 collector。Collector 只接受來自 `http://localhost:8082` 的瀏覽器請求，因此開發伺服器固定使用該連接埠；頁面則呼叫 `https://localhost:7266` 的 API。
 
 ```bash
 cd vue-opentelemetry-sample
 npm install
 npm test
-npm run serve -- --port 8082
+npm run dev
 ```
 
 前端測試使用 Vitest，並替換 API 與追蹤匯出，因此不需要其他服務。`npm run test:coverage` 會一併列出覆蓋率。
