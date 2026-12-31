@@ -44,7 +44,7 @@ jobs:
       - name: Run front end tests with code coverage
         working-directory: vue-opentelemetry-sample
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run test:coverage
 
       # Upload code coverage report

@@ -63,7 +63,7 @@ jobs:
       - name: Test front end with coverage
         working-directory: vue-opentelemetry-sample
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run test:coverage
           rm -rf node_modules
 
