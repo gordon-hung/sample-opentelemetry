@@ -19,6 +19,14 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
+      # Set up Node.js for the Vue front end
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.x
+          cache: npm
+          cache-dependency-path: vue-opentelemetry-sample/package-lock.json
+
       # Restore dependencies
       - name: Restore dependencies
         run: dotnet restore
@@ -31,6 +39,13 @@ jobs:
       - name: Run tests with code coverage and JUnit report
         run: |
           dotnet test --configuration Release --no-build --collect:"XPlat Code Coverage" -l:"junit;LogFilePath=junit.xml"
+
+      # Run front end tests, which write coverage/lcov.info
+      - name: Run front end tests with code coverage
+        working-directory: vue-opentelemetry-sample
+        run: |
+          npm ci
+          npm run test:coverage
 
       # Upload code coverage report
       - name: Upload coverage reports to Codecov

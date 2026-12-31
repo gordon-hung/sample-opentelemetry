@@ -89,8 +89,11 @@ No collector is needed for the tests: the app runs in memory with the OpenTeleme
 ```bash
 cd vue-opentelemetry-sample
 npm install
+npm test
 npm run serve -- --port 8082
 ```
+
+The front end tests use Vitest and replace the API and the trace exporter, so they need no other service. `npm run test:coverage` also reports the coverage.
 
 ## For AI agents
 

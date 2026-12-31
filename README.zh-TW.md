@@ -89,8 +89,11 @@ dotnet run --project src/SampleOpenTelemetry
 ```bash
 cd vue-opentelemetry-sample
 npm install
+npm test
 npm run serve -- --port 8082
 ```
+
+前端測試使用 Vitest，並替換 API 與追蹤匯出，因此不需要其他服務。`npm run test:coverage` 會一併列出覆蓋率。
 
 ## 給 AI agent
 

@@ -15,6 +15,12 @@ npm run serve
 npm run build
 ```
 
+### Runs the tests
+```
+npm test
+npm run test:coverage
+```
+
 ### Lints and fixes files
 ```
 npm run lint

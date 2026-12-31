@@ -32,6 +32,13 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.x
+          cache: npm
+          cache-dependency-path: vue-opentelemetry-sample/package-lock.json
+
       - name: Install SonarScanner for .NET
         run: dotnet tool install dotnet-sonarscanner --version 12.2.0 --tool-path ./.sonar/scanner
 
@@ -43,12 +50,22 @@ jobs:
           /d:sonar.host.url="https://sonarcloud.io"
           /d:sonar.token="$SONAR_TOKEN"
           /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml"
+          /d:sonar.javascript.lcov.reportPaths="vue-opentelemetry-sample/coverage/lcov.info"
+          /d:sonar.coverage.exclusions="vue-opentelemetry-sample/tests/**,vue-opentelemetry-sample/*.config.*"
 
       - name: Build
         run: dotnet build --configuration Release --no-incremental
 
       - name: Test with coverage
         run: dotnet test --configuration Release --no-build --collect:"XPlat Code Coverage;Format=opencover"
+
+      # 測試後移除 node_modules，避免掃描器收集套件的檔案
+      - name: Test front end with coverage
+        working-directory: vue-opentelemetry-sample
+        run: |
+          npm ci
+          npm run test:coverage
+          rm -rf node_modules
 
       - name: End analysis
         run: ./.sonar/scanner/dotnet-sonarscanner end /d:sonar.token="$SONAR_TOKEN"

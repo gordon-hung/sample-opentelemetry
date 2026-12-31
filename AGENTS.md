@@ -40,12 +40,13 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 - Pin every image in `docker-compose.yml` to a specific version; do not use `latest`. After changing a version, start the stack and check that data reaches each back end: a config that validates can still fail at run time.
 - Dashboards in `grafana/dashboards/` are provisioned from files, so `${DS_*}` placeholders are not replaced. Refer to the data source by name (`prometheus`, `loki`, `tempo`).
 - Keep Elasticsearch and Kibana on the same version.
-- `vue-opentelemetry-sample` uses Vue CLI 5, which limits `eslint` to 8.x, `eslint-plugin-vue` to 9.x and `@babel/*` to 7.x. Check changes with `npm run lint -- --no-fix` and `npm run build`.
+- `vue-opentelemetry-sample` uses Vue CLI 5, which limits `eslint` to 8.x, `eslint-plugin-vue` to 9.x and `@babel/*` to 7.x. Check changes with `npm run lint -- --no-fix`, `npm test` and `npm run build`.
+- Front end tests are in `vue-opentelemetry-sample/tests` and use Vitest, Vue Test Utils and jsdom. Mock `axios` and the OTLP exporter; `tests/setup.js` blocks every other request. `npm run test:coverage` writes `coverage/lcov.info`, which the Sonar and Codecov workflows read.
 
 ## Conventions
 
 - Follow the existing code style and `.editorconfig` (when present). Match the surrounding code before introducing new patterns.
 - Async methods end with `Async`; interfaces start with `I`; prefer constructor injection.
-- Tests use xUnit + NSubstitute. Do not introduce other test or mocking frameworks (NUnit, MSTest, Moq, FakeItEasy). Add or update tests together with behaviour changes.
+- .NET tests use xUnit + NSubstitute. Do not introduce other test or mocking frameworks (NUnit, MSTest, Moq, FakeItEasy). Add or update tests together with behaviour changes.
 - Values in `appsettings*.json` are local development samples. Never commit real secrets, tokens or connection strings.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `ci:`).
